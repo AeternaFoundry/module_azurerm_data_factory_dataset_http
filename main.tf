@@ -21,5 +21,15 @@ resource "azurerm_data_factory_dataset_http" "data_factory_dataset_https" {
       type        = schema_column.value.type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
